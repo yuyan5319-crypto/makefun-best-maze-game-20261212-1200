@@ -71,6 +71,20 @@ const input = bindInput(canvas, {
 const shot = params.get('shot');
 if (shot) stageShot(shot, world);
 
+// Auto-pause when the tab loses focus: lantern oil should only burn while you play.
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && world.phase === PHASE.PLAY && !paused) {
+    paused = true;
+    world.say('Paused — P to resume.');
+  }
+});
+window.addEventListener('blur', () => {
+  if (world.phase === PHASE.PLAY && !paused) {
+    paused = true;
+    world.say('Paused — P to resume.');
+  }
+});
+
 const status = document.getElementById('status');
 let last = performance.now();
 let statusT = 0;
